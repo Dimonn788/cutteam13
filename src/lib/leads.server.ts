@@ -1,7 +1,5 @@
-import { validateLead, buildTelegramMessage, resolveTelegramChatIds } from "./leads";
-
-const TELEGRAM_API_BASE = "https://api.telegram.org";
-const TELEGRAM_TIMEOUT_MS = 10_000;
+import { validateLead, buildTelegramMessage } from "./leads";
+import { getTelegramConfig, sendTelegramText } from "./telegram.server";
 
 const reply = (body: object, status = 200) =>
   Response.json(body, {
@@ -13,27 +11,6 @@ export function methodNotAllowed() {
     { error: "Метод не поддерживается." },
     { status: 405, headers: { Allow: "POST" } },
   );
-}
-
-function telegramApiBase() {
-  return (process.env["TELEGRAM_API_BASE"] || TELEGRAM_API_BASE).replace(/\/+$/, "");
-}
-
-async function sendTelegramMessage(token: string, chatId: string, text: string): Promise<void> {
-  const response = await fetch(`${telegramApiBase()}/bot${token}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
-    signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
-  });
-  if (!response.ok) {
-    const details = await response.text().catch(() => "");
-    throw new Error(
-      `Telegram API rejected chat ${chatId} (status ${response.status})${details ? `: ${details.slice(0, 200)}` : ""}`,
-    );
-  }
-  const delivered = (await response.json().catch(() => null)) as { ok?: boolean } | null;
-  if (delivered?.ok !== true) throw new Error(`Telegram API returned ok=false for chat ${chatId}`);
 }
 
 export async function handleLead(request: Request): Promise<Response> {
@@ -77,32 +54,17 @@ export async function handleLead(request: Request): Promise<Response> {
   if (result.spam) return reply({ ok: true });
   if (!result.data) return reply({ error: "Некорректный запрос." }, 400);
 
-  const token = (process.env["TELEGRAM_BOT_TOKEN"] ?? "").trim();
-  const configuredChatIds = [process.env["TELEGRAM_CHAT_IDS"], process.env["TELEGRAM_CHAT_ID"]]
-    .map((value) => (value ?? "").trim())
-    .filter(Boolean)
-    .join(",");
-  if (!token || !configuredChatIds)
+  if (!getTelegramConfig())
     return reply({ error: "Сервис заявок ещё не настроен. Напишите нам в Telegram." }, 503);
 
-  const chatIds = resolveTelegramChatIds(configuredChatIds);
-  const text = buildTelegramMessage(result.data);
-  const results = await Promise.allSettled(
-    chatIds.map((chatId) => sendTelegramMessage(token, chatId, text)),
-  );
+  const results = await sendTelegramText(buildTelegramMessage(result.data));
   let delivered = 0;
-  for (let index = 0; index < results.length; index++) {
-    const outcome = results[index];
-    if (!outcome) continue;
-    if (outcome.status === "fulfilled") {
+  for (const outcome of results) {
+    if (outcome.ok) {
       delivered++;
       continue;
     }
-    const reason = outcome.reason;
-    console.error(
-      `Telegram delivery failed for chat ${chatIds[index]}:`,
-      reason instanceof Error ? reason.message : reason,
-    );
+    console.error(`Telegram delivery failed for chat ${outcome.chatId}:`, outcome.error);
   }
   if (delivered === 0)
     return reply({ error: "Не получилось доставить сообщение. Попробуйте позже." }, 502);

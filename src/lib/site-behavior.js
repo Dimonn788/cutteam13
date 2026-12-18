@@ -329,6 +329,215 @@ export function initializeSite(){
     });
   });
 
+  /* ============ Support chat widget (bound by cookie or IP on the server) ============ */
+  var chatFocusTimer = null;
+  var chatPollTimer = null;
+  var chatRoot = document.querySelector('[data-chat-root]');
+  if (chatRoot) {
+    var chatPanel = chatRoot.querySelector('.chat-panel');
+    var chatToggle = chatRoot.querySelector('[data-chat-toggle]');
+    var chatInput = chatRoot.querySelector('[data-chat-input]');
+    var chatForm = chatRoot.querySelector('[data-chat-form]');
+    var chatSend = chatRoot.querySelector('[data-chat-send]');
+    var chatMessagesEl = chatRoot.querySelector('[data-chat-messages]');
+    var chatIntro = chatRoot.querySelector('[data-chat-intro]');
+    var chatStatusEl = chatRoot.querySelector('[data-chat-status]');
+    var chatMenu = chatRoot.querySelector('[data-chat-menu]');
+    var chatMenuToggle = chatRoot.querySelector('[data-chat-menu-toggle]');
+    var chatBanner = chatRoot.querySelector('[data-chat-banner]');
+    var chatBannerClose = chatRoot.querySelector('[data-chat-banner-close]');
+    var chatOpenTriggers = Array.prototype.slice.call(document.querySelectorAll('[data-chat-open]'));
+    var chatCloseTriggers = Array.prototype.slice.call(chatRoot.querySelectorAll('[data-chat-close]'));
+    var chatMessages = [];
+    var chatSending = false;
+    var chatHistorySignature = '';
+
+    function chatSignature(messages) {
+      return messages.map(function (message) { return message.id + ':' + message.role + ':' + message.text; }).join('|');
+    }
+    function setChatMenu(open) {
+      if (!chatMenu || !chatMenuToggle) return;
+      chatMenu.hidden = !open;
+      chatMenuToggle.setAttribute('aria-expanded', String(open));
+    }
+    function setChatOpen(open) {
+      chatRoot.classList.toggle('is-open', open);
+      chatRoot.setAttribute('data-open', String(open));
+      if (chatPanel) chatPanel.setAttribute('aria-hidden', String(!open));
+      if (chatToggle) {
+        chatToggle.setAttribute('aria-expanded', String(open));
+        chatToggle.setAttribute('aria-label', open ? 'Закрыть чат с поддержкой' : 'Открыть чат с поддержкой');
+      }
+      if (chatFocusTimer) { clearTimeout(chatFocusTimer); chatFocusTimer = null; }
+      if (open) {
+        loadChatHistory();
+        startChatPolling();
+        chatFocusTimer = setTimeout(function () {
+          chatFocusTimer = null;
+          if (!controller.signal.aborted && chatInput) chatInput.focus();
+        }, 80);
+      } else {
+        stopChatPolling();
+        setChatMenu(false);
+      }
+    }
+    function startChatPolling() {
+      if (chatPollTimer) return;
+      chatPollTimer = window.setInterval(function () { loadChatHistory(); }, 3500);
+    }
+    function stopChatPolling() {
+      if (!chatPollTimer) return;
+      window.clearInterval(chatPollTimer);
+      chatPollTimer = null;
+    }
+    function scrollChatToBottom() {
+      if (!chatMessagesEl) return;
+      window.requestAnimationFrame(function () {
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+      });
+    }
+    function formatChatTime(iso) {
+      var date = new Date(iso);
+      if (isNaN(date.getTime())) return '';
+      return date.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    }
+    function renderChatMessages() {
+      if (!chatMessagesEl) return;
+      var existing = chatMessagesEl.querySelectorAll('.chat-msg');
+      for (var i = 0; i < existing.length; i++) existing[i].remove();
+      if (chatIntro) chatIntro.hidden = chatMessages.length > 0;
+      chatMessages.forEach(function (message) {
+        var row = document.createElement('div');
+        row.className = 'chat-msg chat-msg--' + (message.role === 'support' ? 'support' : 'visitor');
+        var bubble = document.createElement('div');
+        bubble.className = 'chat-bubble';
+        bubble.textContent = typeof message.text === 'string' ? message.text : '';
+        var time = document.createElement('time');
+        time.className = 'chat-time';
+        if (message.createdAt) time.dateTime = message.createdAt;
+        time.textContent = formatChatTime(message.createdAt);
+        row.appendChild(bubble);
+        row.appendChild(time);
+        chatMessagesEl.appendChild(row);
+      });
+      chatHistorySignature = chatSignature(chatMessages);
+      scrollChatToBottom();
+    }
+    function setChatStatus(text) {
+      if (chatStatusEl) chatStatusEl.textContent = text || '';
+    }
+    function updateChatSendState() {
+      if (chatInput) {
+        chatInput.style.height = 'auto';
+        chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px';
+      }
+      if (chatSend && chatInput) chatSend.disabled = chatSending || chatInput.value.trim().length === 0;
+    }
+    function loadChatHistory() {
+      fetch('/api/support/chat', {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' },
+        signal: controller.signal
+      }).then(function (response) {
+        if (!response.ok) throw new Error('chat history request failed');
+        return response.json();
+      }).then(function (result) {
+        if (!result || !result.conversation || !Array.isArray(result.conversation.messages)) return;
+        chatMessages = result.conversation.messages;
+        if (chatSignature(chatMessages) !== chatHistorySignature) renderChatMessages();
+      }).catch(function () { /* The widget still works without preloaded history. */ });
+    }
+
+    if (chatToggle) listen(chatToggle, 'click', function () { setChatOpen(!chatRoot.classList.contains('is-open')); });
+    chatOpenTriggers.forEach(function (trigger) {
+      listen(trigger, 'click', function () { setChatOpen(true); });
+    });
+    chatCloseTriggers.forEach(function (trigger) {
+      listen(trigger, 'click', function () { setChatOpen(false); if (chatToggle) chatToggle.focus(); });
+    });
+    if (chatMenuToggle && chatMenu) {
+      listen(chatMenuToggle, 'click', function (event) {
+        event.stopPropagation();
+        setChatMenu(chatMenu.hidden);
+      });
+      listen(document, 'click', function (event) {
+        if (!chatMenu.hidden && !chatMenu.contains(event.target) && !chatMenuToggle.contains(event.target)) setChatMenu(false);
+      });
+    }
+    listen(document, 'keydown', function (event) {
+      if (event.key !== 'Escape' || !chatRoot.classList.contains('is-open')) return;
+      if (chatMenu && !chatMenu.hidden) { setChatMenu(false); return; }
+      setChatOpen(false);
+      if (chatToggle) chatToggle.focus();
+    });
+    if (chatBannerClose && chatBanner) {
+      try {
+        if (window.localStorage.getItem('cutteam13-chat-banner') === 'hidden') chatBanner.hidden = true;
+      } catch (error) { /* Storage can be unavailable. */ }
+      listen(chatBannerClose, 'click', function () {
+        chatBanner.hidden = true;
+        try { window.localStorage.setItem('cutteam13-chat-banner', 'hidden'); } catch (error) { /* Storage can be unavailable. */ }
+      });
+    }
+    if (chatInput) {
+      listen(chatInput, 'input', function () {
+        setChatStatus('');
+        updateChatSendState();
+      });
+      listen(chatInput, 'keydown', function (event) {
+        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+          event.preventDefault();
+          if (!chatSending && chatInput.value.trim() && chatForm) {
+            if (typeof chatForm.requestSubmit === 'function') chatForm.requestSubmit();
+            else chatForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          }
+        }
+      });
+    }
+    if (chatForm && chatInput) {
+      listen(chatForm, 'submit', async function (event) {
+        event.preventDefault();
+        if (chatSending) return;
+        var text = chatInput.value.trim();
+        if (!text) { setChatStatus('Напишите сообщение.'); chatInput.focus(); return; }
+        chatSending = true;
+        chatRoot.classList.add('is-sending');
+        updateChatSendState();
+        setChatStatus('');
+        try {
+          var response = await fetch('/api/support/chat', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: text }),
+            signal: controller.signal
+          });
+          var result = await response.json().catch(function () { return {}; });
+          if (!response.ok) throw new Error(result && result.error ? result.error : 'Не удалось отправить сообщение. Попробуйте позже.');
+          if (result && result.conversation && Array.isArray(result.conversation.messages)) {
+            chatMessages = result.conversation.messages;
+            chatHistorySignature = '';
+            renderChatMessages();
+          }
+          chatInput.value = '';
+          updateChatSendState();
+          chatInput.focus();
+        } catch (error) {
+          if (controller.signal.aborted) return;
+          var message = error && error.message ? error.message : '';
+          setChatStatus(message.indexOf('Failed to fetch') !== -1 ? 'Нет связи с сервером. Попробуйте ещё раз или напишите в Telegram.' : (message || 'Не удалось отправить сообщение. Попробуйте позже.'));
+        } finally {
+          chatSending = false;
+          chatRoot.classList.remove('is-sending');
+          updateChatSendState();
+        }
+      });
+    }
+    updateChatSendState();
+    loadChatHistory();
+  }
+
   /* ============ Scroll reveal with IntersectionObserver fallback ============ */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
   if (typeof IntersectionObserver === 'function' && !reduceMotion) {
@@ -346,5 +555,5 @@ export function initializeSite(){
     revealEls.forEach(function(el){ el.classList.add('is-visible'); });
   }
 
-  return function(){ controller.abort(); if (typeof revealObserver !== 'undefined' && revealObserver) revealObserver.disconnect(); document.body.style.overflow = ''; document.body.classList.remove('modal-open'); };
+  return function(){ controller.abort(); if (chatFocusTimer) clearTimeout(chatFocusTimer); if (chatPollTimer) clearInterval(chatPollTimer); if (typeof revealObserver !== 'undefined' && revealObserver) revealObserver.disconnect(); document.body.style.overflow = ''; document.body.classList.remove('modal-open'); };
 }
