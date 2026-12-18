@@ -253,7 +253,7 @@
   </section>
 
   <!-- ============ REQUEST / FORMS ============ -->
-  <section class="section" id="request" aria-labelledby="request-title">
+  <section class="section section--request" id="request" aria-labelledby="request-title">
     <div class="container">
       <header class="section-head" data-reveal>
         <div>
@@ -262,45 +262,59 @@
         </div>
         <p class="section-lead">Заполните форму — мы ответим в Telegram.</p>
       </header>
-      <div class="forms-grid">
-        <form class="form-card lead-form" data-form="lead" novalidate data-reveal>
+      <div class="request-grid">
+        <form class="request-panel request-panel--order lead-form" data-form="lead" novalidate data-reveal>
           <input type="hidden" name="type" value="order">
-          <div class="form-row">
-            <div class="field">
-              <label for="name">Имя <span class="req" aria-hidden="true">*</span></label>
-              <input id="name" name="name" autocomplete="name" required maxlength="80" placeholder="Как к вам обращаться" aria-describedby="name-error">
-              <p class="field-error" id="name-error"></p>
-            </div>
-            <div class="field">
-              <label for="contact">Контакт (Telegram или телефон) <span class="req" aria-hidden="true">*</span></label>
-              <input id="contact" name="contact" type="text" autocomplete="tel" required maxlength="120" placeholder="@username или +7…" aria-describedby="contact-error">
-              <p class="field-error" id="contact-error"></p>
+          <div class="request-panel-head">
+            <span class="panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+            <div>
+              <p class="panel-kicker">Заявка на проект</p>
+              <h3>Расскажите о задаче</h3>
+              <p>Чем подробнее опишете формат и пожелания, тем точнее оценим стоимость и сроки.</p>
             </div>
           </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="service">Тип услуги <span class="req" aria-hidden="true">*</span></label>
-              <select id="service" name="service" required aria-describedby="service-error">
-                <option value="">Выберите услугу</option>
-                <option>Превью</option>
-                <option>Монтаж видео</option>
-                <option>Комплект</option>
-              </select>
-              <p class="field-error" id="service-error"></p>
-            </div>
-            <div class="field">
-              <label for="reference">Ссылка на пример / референс</label>
-              <input id="reference" name="reference" type="url" autocomplete="url" maxlength="500" placeholder="https://… (необязательно)" aria-describedby="reference-error">
-              <p class="field-error" id="reference-error"></p>
+          <div class="form-block">
+            <p class="form-block-title"><span>01</span> Контакты</p>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Имя&nbsp;<span class="req" aria-hidden="true">*</span></label>
+                <input id="name" name="name" autocomplete="name" required maxlength="80" placeholder="Как к вам обращаться" aria-describedby="name-error">
+                <p class="field-error" id="name-error"></p>
+              </div>
+              <div class="field">
+                <label for="contact">Контакт (Telegram или телефон)&nbsp;<span class="req" aria-hidden="true">*</span></label>
+                <input id="contact" name="contact" type="text" autocomplete="tel" required maxlength="120" placeholder="@username или +7…" aria-describedby="contact-error">
+                <p class="field-error" id="contact-error"></p>
+              </div>
             </div>
           </div>
-          <div class="field">
-            <label for="description">Описание задачи</label>
-            <textarea id="description" name="description" maxlength="2000" placeholder="Что нужно сделать? Формат, площадка, длина ролика, сроки…" aria-describedby="description-error"></textarea>
-            <p class="field-error" id="description-error"></p>
+          <div class="form-block">
+            <p class="form-block-title"><span>02</span> Задача</p>
+            <div class="form-row">
+              <div class="field">
+                <label for="service">Тип услуги&nbsp;<span class="req" aria-hidden="true">*</span></label>
+                <select id="service" name="service" required aria-describedby="service-error">
+                  <option value="">Выберите услугу</option>
+                  <option>Превью</option>
+                  <option>Монтаж видео</option>
+                  <option>Комплект</option>
+                </select>
+                <p class="field-error" id="service-error"></p>
+              </div>
+              <div class="field">
+                <label for="reference">Ссылка на референс <span class="field-hint">необязательно</span></label>
+                <input id="reference" name="reference" type="url" autocomplete="url" maxlength="500" placeholder="https://…" aria-describedby="reference-error">
+                <p class="field-error" id="reference-error"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="description">Описание задачи <span class="field-hint">необязательно</span></label>
+              <textarea id="description" name="description" maxlength="2000" placeholder="Формат, площадка, длина ролика, сроки…" aria-describedby="description-error"></textarea>
+              <p class="field-error" id="description-error"></p>
+            </div>
           </div>
           <div class="field field--check">
-            <label class="check"><input type="checkbox" name="terms" required aria-describedby="terms-error"><span>Согласен с условиями предоплаты и правок <span class="req" aria-hidden="true">*</span></span></label>
+            <label class="check"><input type="checkbox" name="terms" required aria-describedby="terms-error"><span>Согласен с условиями предоплаты и правок&nbsp;<span class="req" aria-hidden="true">*</span></span></label>
             <p class="field-error" id="terms-error"></p>
           </div>
           <div class="hp" aria-hidden="true">
@@ -316,54 +330,62 @@
             <div class="status" role="status" aria-live="polite"></div>
           </div>
         </form>
-        <aside class="form-aside" data-reveal style="--reveal-delay:100ms">
-          <div class="aside-card">
-            <p class="eyebrow">Нужна консультация?</p>
-            <h3>Поможем выбрать формат</h3>
-            <p>Напишите менеджеру в Telegram или задайте вопрос через форму поддержки.</p>
-            <a class="btn btn--ghost btn--block" href="https://t.me/Meow_java" target="_blank" rel="noreferrer" title="Написать @Meow_java в Telegram">Написать менеджеру <svg class="btn-arrow-diag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <aside class="request-panel request-panel--question" data-reveal style="--reveal-delay:100ms" aria-label="Консультация и вопрос в поддержку">
+          <div class="request-panel-head">
+            <span class="panel-icon panel-icon--soft" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span>
+            <div>
+              <p class="panel-kicker">Нужна консультация?</p>
+              <h3>Поможем выбрать формат</h3>
+              <p>Напишите менеджеру в Telegram или оставьте короткий вопрос — ответим в поддержке.</p>
+            </div>
           </div>
-          <div class="support-form-card">
-            <h3>Или оставьте вопрос здесь</h3>
-            <form class="lead-form lead-form--compact" data-form="support" novalidate>
-              <input type="hidden" name="type" value="support">
-              <div class="field">
-                <label for="support-name">Имя <span class="req" aria-hidden="true">*</span></label>
-                <input id="support-name" name="name" autocomplete="name" required maxlength="80" placeholder="Ваше имя" aria-describedby="support-name-error">
-                <p class="field-error" id="support-name-error"></p>
+          <p class="form-block-title form-block-title--plain">Быстрый вопрос</p>
+          <form class="lead-form lead-form--compact" data-form="support" novalidate>
+            <input type="hidden" name="type" value="support">
+            <div class="field">
+              <label for="support-name">Имя&nbsp;<span class="req" aria-hidden="true">*</span></label>
+              <input id="support-name" name="name" autocomplete="name" required maxlength="80" placeholder="Ваше имя" aria-describedby="support-name-error">
+              <p class="field-error" id="support-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="support-contact">Контакт&nbsp;<span class="req" aria-hidden="true">*</span></label>
+              <input id="support-contact" name="contact" type="text" autocomplete="tel" required maxlength="120" placeholder="@username или телефон" aria-describedby="support-contact-error">
+              <p class="field-error" id="support-contact-error"></p>
+            </div>
+            <div class="field">
+              <label for="support-description">Сообщение&nbsp;<span class="req" aria-hidden="true">*</span></label>
+              <textarea id="support-description" name="description" maxlength="2000" required placeholder="Чем помочь?" aria-describedby="support-description-error"></textarea>
+              <p class="field-error" id="support-description-error"></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="hp-support">Не заполняйте это поле</label>
+              <input id="hp-support" name="hp_website" type="text" tabindex="-1" autocomplete="off" data-lpignore="true">
+            </div>
+            <div class="form-foot">
+              <button class="btn btn--ghost btn--block" type="submit">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Отправить вопрос</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <div class="status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+          <div class="question-extra">
+            <ul class="question-points" aria-label="Чем поможет менеджер">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg>Подберём формат под площадку</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg>Сориентируем по цене и срокам</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg>Расскажем, что входит в правки</li>
+            </ul>
+            <div class="manager-tile">
+              <span class="manager-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-9.5 18-2.2-6.3L3 12.5 21 3Z"/><path d="m9.3 14.7 4.2-4.2"/></svg></span>
+              <div class="manager-copy">
+                <span class="manager-label">Менеджер в Telegram</span>
+                <strong>@Meow_java</strong>
               </div>
-              <div class="field">
-                <label for="support-contact">Контакт <span class="req" aria-hidden="true">*</span></label>
-                <input id="support-contact" name="contact" type="text" autocomplete="tel" required maxlength="120" placeholder="@username или телефон" aria-describedby="support-contact-error">
-                <p class="field-error" id="support-contact-error"></p>
-              </div>
-              <div class="field">
-                <label for="support-description">Сообщение <span class="req" aria-hidden="true">*</span></label>
-                <textarea id="support-description" name="description" maxlength="2000" required placeholder="Чем помочь?" aria-describedby="support-description-error"></textarea>
-                <p class="field-error" id="support-description-error"></p>
-              </div>
-              <div class="hp" aria-hidden="true">
-                <label for="hp-support">Не заполняйте это поле</label>
-                <input id="hp-support" name="hp_website" type="text" tabindex="-1" autocomplete="off" data-lpignore="true">
-              </div>
-              <div class="form-foot">
-                <button class="btn btn--ghost btn--block" type="submit">
-                  <span class="btn-spinner" aria-hidden="true"></span>
-                  <span class="btn-label">Отправить вопрос</span>
-                  <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </button>
-                <div class="status" role="status" aria-live="polite"></div>
-              </div>
-            </form>
+              <a class="btn btn--ghost manager-btn" href="https://t.me/Meow_java" target="_blank" rel="noreferrer" title="Написать @Meow_java в Telegram">Написать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
           </div>
         </aside>
-      </div>
-      <div class="support-strip" data-reveal>
-        <div>
-          <p class="eyebrow">Есть вопрос?</p>
-          <p class="support-strip-text">Менеджер ответит в поддержке команды.</p>
-        </div>
-        <a class="btn btn--ghost" href="https://t.me/Meow_java" target="_blank" rel="noreferrer" title="Написать @Meow_java в Telegram">Написать в поддержку <svg class="btn-arrow-diag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
   </section>
