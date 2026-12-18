@@ -4,10 +4,10 @@ import { handleLead } from "../lib/leads.server";
 
 const order = { type: "order", name: "Тест", contact: "@test", service: "Превью", terms: true };
 
-function makeRequest(body: unknown = order) {
-  return new Request("http://localhost/api/lead", {
+function makeRequest(body: unknown = order, headers: Record<string, string> = {}) {
+  return new Request("http://localhost:3000/api/lead", {
     method: "POST",
-    headers: { "content-type": "application/json; charset=utf-8" },
+    headers: { "content-type": "application/json; charset=utf-8", ...headers },
     body: JSON.stringify(body),
   });
 }
@@ -48,6 +48,23 @@ describe("POST /api/lead delivery", () => {
     ]);
     expect(calls.map((call) => call.body.chat_id)).toEqual(["111", "8606225283"]);
     expect(calls[0]?.body.text).toContain("Новая заявка");
+  });
+
+  it("accepts browser requests behind a reverse proxy with a public Origin", async () => {
+    const fetchMock = vi.fn(async () => Response.json({ ok: true }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const response = await handleLead(
+      makeRequest(order, {
+        origin: "https://team-cut.layero.app",
+        host: "localhost:3000",
+        "x-forwarded-host": "team-cut.layero.app",
+        "x-forwarded-proto": "https",
+      }),
+    );
+
+    expect(response.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it("still succeeds when one of the recipients fails", async () => {

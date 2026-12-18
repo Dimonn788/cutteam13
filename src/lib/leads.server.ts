@@ -37,9 +37,9 @@ async function sendTelegramMessage(token: string, chatId: string, text: string):
 }
 
 export async function handleLead(request: Request): Promise<Response> {
-  const origin = request.headers.get("origin");
-  if (origin && origin !== new URL(request.url).origin)
-    return reply({ error: "Некорректный источник запроса." }, 403);
+  // Don't compare Origin with request.url: behind a reverse proxy (Layero) the request URL
+  // is the internal container address while Origin is the public site. Cross-origin browser
+  // JSON posts are still blocked by the JSON content-type check below and the lack of CORS headers.
   const contentType = request.headers.get("content-type") ?? "";
   if (!contentType.toLowerCase().startsWith("application/json"))
     return reply({ error: "Неподдерживаемая кодировка запроса." }, 415);
