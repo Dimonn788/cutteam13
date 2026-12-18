@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Демонстрационное превью тревел-выпуска «Куда дальше?»">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12102A"/>
+      <stop offset=".5" stop-color="#2C2358"/>
+      <stop offset="1" stop-color="#6E4C8E"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E1940"/>
+      <stop offset="1" stop-color="#0E0C22"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF4D8"/>
+      <stop offset="1" stop-color="#F0CFA0"/>
+    </linearGradient>
+    <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFE8B8" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#FFE8B8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <g fill="#F1F0EA">
+    <circle cx="140" cy="110" r="2.4" opacity=".7"/>
+    <circle cx="320" cy="70" r="1.8" opacity=".5"/>
+    <circle cx="520" cy="130" r="2.2" opacity=".6"/>
+    <circle cx="700" cy="80" r="1.6" opacity=".5"/>
+    <circle cx="880" cy="360" r="2" opacity=".45"/>
+    <circle cx="1100" cy="330" r="2.4" opacity=".5"/>
+    <circle cx="240" cy="300" r="1.6" opacity=".4"/>
+    <circle cx="640" cy="330" r="1.8" opacity=".45"/>
+    <circle cx="1120" cy="110" r="1.8" opacity=".55"/>
+  </g>
+  <circle cx="1000" cy="190" r="250" fill="url(#moonGlow)"/>
+  <circle cx="1000" cy="190" r="96" fill="url(#moon)"/>
+  <circle cx="1030" cy="164" r="82" fill="#241D4C"/>
+  <circle cx="1000" cy="190" r="126" fill="none" stroke="#F6E8C8" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="4 10"/>
+  <polygon points="0,640 180,470 340,600 480,500 660,640 800,540 980,650 1200,520 1200,900 0,900" fill="#3A2D6C"/>
+  <polygon points="0,700 210,560 390,690 560,580 760,720 930,620 1120,720 1200,680 1200,900 0,900" fill="#251D4C"/>
+  <polygon points="0,900 0,740 300,700 520,640 700,650 900,730 1200,760 1200,900" fill="#14112B"/>
+  <polygon points="520,900 680,900 606,648 594,648" fill="url(#road)"/>
+  <line x1="600" y1="650" x2="600" y2="900" stroke="#FFD27A" stroke-width="7" stroke-dasharray="36 26" stroke-linecap="round"/>
+  <line x1="520" y1="900" x2="594" y2="648" stroke="#62B0DC" stroke-opacity=".5" stroke-width="3"/>
+  <line x1="680" y1="900" x2="606" y2="648" stroke="#62B0DC" stroke-opacity=".5" stroke-width="3"/>
+  <g fill="none" stroke="#F1F0EA" stroke-opacity=".5" stroke-width="2">
+    <path d="M48 76v-28h28"/>
+    <path d="M1152 76v-28h-28"/>
+    <path d="M48 824v28h28"/>
+    <path d="M1152 824v28h-28"/>
+  </g>
+  <text x="66" y="84" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="6" fill="#D9C9F2">ТРЕВЕЛ-ВЫПУСК · ДЕМО</text>
+  <text x="58" y="300" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="176" font-weight="900" letter-spacing="-6" fill="#FFF7EC">КУДА</text>
+  <text x="58" y="470" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="176" font-weight="900" letter-spacing="-6" fill="#FFF7EC">ДАЛЬШЕ<tspan fill="#FFD27A">?</tspan></text>
+  <text x="66" y="530" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="8" fill="#D9C9F2">ОБЛОЖКА ДЛЯ ВЫПУСКА</text>
+  <text x="1150" y="852" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#D9C9F2">4:3 · DEMO 04</text>
+</svg>

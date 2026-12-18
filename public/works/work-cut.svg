@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Демонстрационный пример монтажа «Cut / Play»">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0C1613"/>
+      <stop offset=".55" stop-color="#15271F"/>
+      <stop offset="1" stop-color="#243B2C"/>
+    </linearGradient>
+    <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7FA8A"/>
+      <stop offset="1" stop-color="#A9E04C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#C9F26A" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#C9F26A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1040" cy="290" r="360" fill="url(#glow)"/>
+  <g fill="#F1F0EA" fill-opacity=".16">
+    <rect x="34" y="34" width="26" height="14" rx="4"/>
+    <rect x="94" y="34" width="26" height="14" rx="4"/>
+    <rect x="154" y="34" width="26" height="14" rx="4"/>
+    <rect x="214" y="34" width="26" height="14" rx="4"/>
+    <rect x="274" y="34" width="26" height="14" rx="4"/>
+    <rect x="334" y="34" width="26" height="14" rx="4"/>
+    <rect x="394" y="34" width="26" height="14" rx="4"/>
+    <rect x="454" y="34" width="26" height="14" rx="4"/>
+    <rect x="514" y="34" width="26" height="14" rx="4"/>
+    <rect x="574" y="34" width="26" height="14" rx="4"/>
+    <rect x="634" y="34" width="26" height="14" rx="4"/>
+    <rect x="694" y="34" width="26" height="14" rx="4"/>
+    <rect x="754" y="34" width="26" height="14" rx="4"/>
+    <rect x="814" y="34" width="26" height="14" rx="4"/>
+    <rect x="874" y="34" width="26" height="14" rx="4"/>
+    <rect x="934" y="34" width="26" height="14" rx="4"/>
+    <rect x="994" y="34" width="26" height="14" rx="4"/>
+    <rect x="1054" y="34" width="26" height="14" rx="4"/>
+    <rect x="1114" y="34" width="26" height="14" rx="4"/>
+  </g>
+  <circle cx="1040" cy="280" r="208" fill="url(#disc)"/>
+  <polygon points="986,190 1128,280 986,370" fill="#0C1613"/>
+  <circle cx="1040" cy="280" r="242" fill="none" stroke="#C9F26A" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 10"/>
+  <text x="64" y="104" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="6" fill="#C9F26A">МОНТАЖ · ДЕМО</text>
+  <text x="1150" y="104" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="3" fill="#B9C7BF">01:24 · 16:9</text>
+  <text x="56" y="286" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="180" font-weight="900" letter-spacing="-6" fill="#F1F0EA">CUT</text>
+  <text x="52" y="432" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="132" font-weight="900" letter-spacing="-4"><tspan fill="#C9F26A">/</tspan><tspan dx="16" fill="#F1F0EA">PLAY</tspan></text>
+  <text x="64" y="490" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="8" fill="#B9C7BF">ДИНАМИЧНАЯ НАРЕЗКА</text>
+  <g>
+    <rect x="64" y="560" width="170" height="26" rx="4" fill="#62B0DC"/>
+    <rect x="244" y="560" width="96" height="26" rx="4" fill="#C9F26A"/>
+    <rect x="350" y="560" width="210" height="26" rx="4" fill="#F1F0EA"/>
+    <rect x="570" y="560" width="64" height="26" rx="4" fill="#FF8B5C"/>
+    <rect x="644" y="560" width="150" height="26" rx="4" fill="#62B0DC"/>
+    <rect x="804" y="560" width="120" height="26" rx="4" fill="#C9F26A"/>
+    <rect x="934" y="560" width="202" height="26" rx="4" fill="#F1F0EA" fill-opacity=".35"/>
+  </g>
+  <g stroke="#0C1613" stroke-width="5">
+    <line x1="239" y1="552" x2="239" y2="594"/>
+    <line x1="345" y1="552" x2="345" y2="594"/>
+    <line x1="565" y1="552" x2="565" y2="594"/>
+    <line x1="639" y1="552" x2="639" y2="594"/>
+    <line x1="799" y1="552" x2="799" y2="594"/>
+    <line x1="929" y1="552" x2="929" y2="594"/>
+  </g>
+  <text x="64" y="622" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#8FA398">TIMELINE / 00:00 — 01:24</text>
+</svg>

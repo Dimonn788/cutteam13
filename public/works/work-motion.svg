@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" role="img" aria-label="Демонстрационный пример вертикального монтажа MOTION для Reels и Shorts">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06121B"/>
+      <stop offset=".55" stop-color="#0B2A3A"/>
+      <stop offset="1" stop-color="#11506A"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7CC5EB" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#62B0DC" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD27A" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFD27A" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#62B0DC" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#62B0DC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <circle cx="450" cy="610" r="430" fill="url(#glow)"/>
+  <polygon points="470,0 900,0 430,1200 0,1200" fill="url(#ribbon)" opacity=".75"/>
+  <polygon points="690,0 900,0 470,1200 260,1200" fill="url(#ribbon)" opacity=".5"/>
+  <polygon points="0,0 170,0 0,340" fill="url(#warm)" opacity=".6"/>
+  <polygon points="900,860 900,1200 640,1200" fill="url(#warm)" opacity=".45"/>
+  <g stroke="#7CC5EB" stroke-opacity=".35" stroke-width="2">
+    <line x1="40" y1="300" x2="40" y2="1140"/>
+    <line x1="860" y1="60" x2="860" y2="900"/>
+  </g>
+  <g stroke="#DDF3FF" stroke-opacity=".6" stroke-width="2">
+    <line x1="40" y1="300" x2="58" y2="300"/>
+    <line x1="40" y1="440" x2="52" y2="440"/>
+    <line x1="40" y1="580" x2="58" y2="580"/>
+    <line x1="40" y1="720" x2="52" y2="720"/>
+    <line x1="40" y1="860" x2="58" y2="860"/>
+    <line x1="40" y1="1000" x2="52" y2="1000"/>
+    <line x1="40" y1="1140" x2="58" y2="1140"/>
+    <line x1="860" y1="60" x2="842" y2="60"/>
+    <line x1="860" y1="200" x2="848" y2="200"/>
+    <line x1="860" y1="340" x2="842" y2="340"/>
+    <line x1="860" y1="480" x2="848" y2="480"/>
+    <line x1="860" y1="620" x2="842" y2="620"/>
+    <line x1="860" y1="760" x2="848" y2="760"/>
+    <line x1="860" y1="900" x2="842" y2="900"/>
+  </g>
+  <text x="450" y="168" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="12" fill="#9FD7F2">МОНТАЖ · ДЕМО</text>
+  <text x="450" y="352" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="118" font-weight="900" letter-spacing="6" fill="none" stroke="#7CC5EB" stroke-opacity=".28" stroke-width="2">MOTION</text>
+  <text x="450" y="520" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="118" font-weight="900" letter-spacing="6" fill="none" stroke="#7CC5EB" stroke-opacity=".16" stroke-width="2">MOTION</text>
+  <text x="458" y="708" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="164" font-weight="900" letter-spacing="-2" fill="#62B0DC">MOTION</text>
+  <text x="450" y="698" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="164" font-weight="900" letter-spacing="-2" fill="#F4F7FA">MOTION</text>
+  <circle cx="450" cy="880" r="84" fill="#06121B" fill-opacity=".35" stroke="#F4F7FA" stroke-width="3"/>
+  <polygon points="424,840 424,920 496,880" fill="#F4F7FA"/>
+  <text x="450" y="1008" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="8" fill="#DDF3FF">00:38 · VERTICAL</text>
+  <text x="450" y="1082" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="10" fill="#9FD7F2">SHORTS · REELS</text>
+  <g fill="none" stroke="#DDF3FF" stroke-opacity=".5" stroke-width="2">
+    <path d="M64 114V86h28"/>
+    <path d="M836 114V86h-28"/>
+    <path d="M64 1074v28h28"/>
+    <path d="M836 1074v28h-28"/>
+  </g>
+</svg>

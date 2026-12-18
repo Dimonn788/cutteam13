@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 960" role="img" aria-label="Демонстрационный пример комплекта «История дня» для видео до 10 минут с превью">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E1118"/>
+      <stop offset=".55" stop-color="#3B1C2A"/>
+      <stop offset="1" stop-color="#682F46"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8E7A"/>
+      <stop offset="1" stop-color="#E4485A"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2" fill="#F1E8DC" fill-opacity=".32"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="960" fill="url(#bg)"/>
+  <rect x="860" y="60" width="280" height="220" fill="url(#dots)"/>
+  <circle cx="1050" cy="610" r="190" fill="none" stroke="#F1E8DC" stroke-opacity=".18" stroke-width="2"/>
+  <text x="1164" y="900" text-anchor="end" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="300" font-weight="900" letter-spacing="-10" fill="none" stroke="#F1E8DC" stroke-opacity=".22" stroke-width="3">06</text>
+  <rect x="86" y="106" width="690" height="760" rx="20" fill="#0E0A0E" fill-opacity=".45"/>
+  <rect x="70" y="90" width="690" height="760" rx="20" fill="#F1E8DC"/>
+  <text x="118" y="160" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="6" fill="#7A3B4C">ВЫПУСК · ДЕМО</text>
+  <rect x="118" y="184" width="70" height="5" rx="2.5" fill="#E4485A"/>
+  <text x="114" y="360" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="116" font-weight="900" letter-spacing="-4" fill="#25131C">ИСТОРИЯ</text>
+  <text x="114" y="512" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="176" font-weight="900" letter-spacing="-6" fill="#25131C">ДНЯ</text>
+  <circle cx="560" cy="700" r="132" fill="url(#accent)"/>
+  <circle cx="560" cy="700" r="132" fill="none" stroke="#25131C" stroke-width="3"/>
+  <circle cx="560" cy="700" r="168" fill="none" stroke="#25131C" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 10"/>
+  <polygon points="526,640 526,760 626,700" fill="#F1E8DC"/>
+  <text x="118" y="800" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="6" fill="#7A3B4C">МОНТАЖ + ПРЕВЬЮ</text>
+  <g fill="none" stroke="#F1E8DC" stroke-opacity=".5" stroke-width="2">
+    <path d="M48 76v-28h28"/>
+    <path d="M1152 76v-28h-28"/>
+    <path d="M1152 884v28h-28"/>
+  </g>
+  <text x="800" y="140" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="5" fill="#F1E8DC">КОМПЛЕКТ · 06/06</text>
+  <text x="800" y="820" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#F1E8DC" fill-opacity=".75">ИСТОРИЯ ДНЯ</text>
+</svg>
