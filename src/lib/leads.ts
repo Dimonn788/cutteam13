@@ -41,15 +41,6 @@ function normalizeLine(value: string) {
   return value.trim().replace(/\s+/g, " ");
 }
 
-function isHttpUrl(value: string) {
-  try {
-    const url = new URL(value);
-    return (url.protocol === "http:" || url.protocol === "https:") && Boolean(url.hostname);
-  } catch {
-    return false;
-  }
-}
-
 function isHoneypotFilled(value: unknown) {
   if (value === undefined || value === null) return false;
   if (typeof value === "string") return value.trim().length > 0;
@@ -105,9 +96,6 @@ export function validateLead(body: unknown): ValidationResult {
   const reference = typeof body["reference"] === "string" ? body["reference"].trim() : "";
   if (reference.length > MAX_REFERENCE_LENGTH) {
     return { error: `Ссылка на референс не должна превышать ${MAX_REFERENCE_LENGTH} символов.` };
-  }
-  if (reference && !isHttpUrl(reference)) {
-    return { error: "Ссылка на референс должна быть корректным адресом http:// или https://." };
   }
 
   if (type === "order") {

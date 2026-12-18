@@ -34,19 +34,23 @@ describe("Imported lead rules", () => {
       expect(validateLead({ ...order, [field]: "x".repeat(limit + 1) }).error).toBeTruthy();
     }
   });
-  it("only accepts http and https reference URLs up to 500 characters", () => {
-    expect(validateLead({ ...order, reference: "javascript:alert(1)" }).error).toBeTruthy();
+  it("accepts a free-form reference up to 500 characters", () => {
+    expect(validateLead({ ...order, reference: "dzen.ru/video" }).data?.reference).toBe(
+      "dzen.ru/video",
+    );
     expect(validateLead({ ...order, reference: "https://example.com" }).data?.reference).toBe(
       "https://example.com",
     );
-    expect(
-      validateLead({ ...order, reference: "https://example.com/" + "x".repeat(500) }).error,
-    ).toBeTruthy();
+    expect(validateLead({ ...order, reference: "x".repeat(500) }).data?.reference).toHaveLength(
+      500,
+    );
+    expect(validateLead({ ...order, reference: "x".repeat(501) }).error).toBeTruthy();
   });
   it("rejects invalid input types", () => {
     expect(validateLead([]).error).toBeTruthy();
     expect(validateLead({ ...order, name: 42 }).error).toBeTruthy();
     expect(validateLead({ ...order, description: {} }).error).toBeTruthy();
+    expect(validateLead({ ...order, reference: {} }).error).toBeTruthy();
   });
   it("normalizes names and preserves message content", () => {
     const lead = validateLead({

@@ -224,7 +224,7 @@ export function initializeSite(){
       if (v.valueMissing) return formType === 'support' ? 'Напишите сообщение.' : 'Заполните описание задачи.';
       return 'Описание не должно превышать 2000 символов.';
     }
-    if (control.name === 'reference') return 'Введите полный адрес, начинающийся с http:// или https://';
+    if (control.name === 'reference') return 'Ссылка на референс не должна превышать 500 символов.';
     return 'Проверьте это поле.';
   }
   function validateControl(control, formType) {
