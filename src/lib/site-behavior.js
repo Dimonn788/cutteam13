@@ -344,9 +344,6 @@ export function initializeSite(){
     var chatStatusEl = chatRoot.querySelector('[data-chat-status]');
     var chatMenu = chatRoot.querySelector('[data-chat-menu]');
     var chatMenuToggle = chatRoot.querySelector('[data-chat-menu-toggle]');
-    var chatBanner = chatRoot.querySelector('[data-chat-banner]');
-    var chatBannerClose = chatRoot.querySelector('[data-chat-banner-close]');
-    var chatOpenTriggers = Array.prototype.slice.call(document.querySelectorAll('[data-chat-open]'));
     var chatCloseTriggers = Array.prototype.slice.call(chatRoot.querySelectorAll('[data-chat-close]'));
     var chatMessages = [];
     var chatSending = false;
@@ -450,9 +447,6 @@ export function initializeSite(){
     }
 
     if (chatToggle) listen(chatToggle, 'click', function () { setChatOpen(!chatRoot.classList.contains('is-open')); });
-    chatOpenTriggers.forEach(function (trigger) {
-      listen(trigger, 'click', function () { setChatOpen(true); });
-    });
     chatCloseTriggers.forEach(function (trigger) {
       listen(trigger, 'click', function () { setChatOpen(false); if (chatToggle) chatToggle.focus(); });
     });
@@ -471,15 +465,6 @@ export function initializeSite(){
       setChatOpen(false);
       if (chatToggle) chatToggle.focus();
     });
-    if (chatBannerClose && chatBanner) {
-      try {
-        if (window.localStorage.getItem('cutteam13-chat-banner') === 'hidden') chatBanner.hidden = true;
-      } catch (error) { /* Storage can be unavailable. */ }
-      listen(chatBannerClose, 'click', function () {
-        chatBanner.hidden = true;
-        try { window.localStorage.setItem('cutteam13-chat-banner', 'hidden'); } catch (error) { /* Storage can be unavailable. */ }
-      });
-    }
     if (chatInput) {
       listen(chatInput, 'input', function () {
         setChatStatus('');

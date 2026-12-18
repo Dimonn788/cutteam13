@@ -330,43 +330,6 @@
             <div class="status" role="status" aria-live="polite"></div>
           </div>
         </form>
-        <aside class="request-panel request-panel--question" data-reveal style="--reveal-delay:100ms" aria-label="Консультация и чат с поддержкой">
-          <div class="request-panel-head">
-            <span class="panel-icon panel-icon--soft" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span>
-            <div>
-              <p class="panel-kicker">Поддержка на связи</p>
-              <h3>Поможем выбрать формат</h3>
-              <p>Напишите в чат — подскажем формат, сориентируем по цене и срокам. Или напишите менеджеру в Telegram.</p>
-            </div>
-          </div>
-          <div class="chat-invite">
-            <span class="chat-invite-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span>
-            <div>
-              <strong>Онлайн-чат с поддержкой</strong>
-              <p>Здравствуйте! Опишите проблему, и мы поможем.</p>
-            </div>
-          </div>
-          <button class="btn btn--ghost btn--block chat-open-btn" type="button" data-chat-open>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>
-            Открыть чат
-            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <div class="question-extra">
-            <ul class="question-points" aria-label="Чем поможет менеджер">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg>Подберём формат под площадку</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg>Сориентируем по цене и срокам</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.9"/></svg>Расскажем, что входит в правки</li>
-            </ul>
-            <div class="manager-tile">
-              <span class="manager-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-9.5 18-2.2-6.3L3 12.5 21 3Z"/><path d="m9.3 14.7 4.2-4.2"/></svg></span>
-              <div class="manager-copy">
-                <span class="manager-label">Менеджер в Telegram</span>
-                <strong>@Meow_java</strong>
-              </div>
-              <a class="btn btn--ghost manager-btn" href="https://t.me/Meow_java" target="_blank" rel="noreferrer" title="Написать @Meow_java в Telegram">Написать <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-            </div>
-          </div>
-        </aside>
       </div>
     </div>
   </section>
@@ -453,15 +416,14 @@
         <button type="button" data-chat-close>Закрыть чат</button>
       </div>
     </header>
-    <div class="chat-telegram" data-chat-banner>
+    <a class="chat-manager-link" href="https://t.me/Meow_java" target="_blank" rel="noreferrer">
       <span class="chat-telegram-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-9.5 18-2.2-6.3L3 12.5 21 3Z"/><path d="m9.3 14.7 4.2-4.2"/></svg></span>
-      <div class="chat-telegram-copy">
-        <strong>Ответы в Telegram</strong>
-        <span>Удобнее, чем держать вкладку открытой</span>
-      </div>
-      <a class="chat-telegram-link" href="https://t.me/Meow_java" target="_blank" rel="noreferrer">Подключить</a>
-      <button class="chat-icon-btn chat-icon-btn--sm" type="button" aria-label="Скрыть предложение" data-chat-banner-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
+      <span class="chat-manager-copy">
+        <strong>Написать менеджеру</strong>
+        <span>@Meow_java в Telegram</span>
+      </span>
+      <svg class="chat-manager-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
     <div class="chat-messages" data-chat-messages role="log" aria-live="polite" aria-relevant="additions">
       <div class="chat-intro" data-chat-intro>
         <span class="chat-intro-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span>
