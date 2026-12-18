@@ -12,6 +12,8 @@ export interface TelegramSendResult {
   chatId: string;
   ok: boolean;
   messageId?: number;
+  /** The saved reply anchor was gone in Telegram; the message was sent without it. */
+  replyAnchorReset?: boolean;
   error?: string;
 }
 
@@ -63,37 +65,57 @@ export async function sendTelegramText(
   return Promise.all(
     config.chatIds.map(async (chatId): Promise<TelegramSendResult> => {
       try {
-        const payload: Record<string, unknown> = {
-          chat_id: chatId,
-          text,
-          disable_web_page_preview: true,
-        };
         const replyToMessageId = replyTo?.[chatId];
-        if (replyToMessageId) payload["reply_to_message_id"] = replyToMessageId;
-        const response = await fetch(`${telegramApiBase()}/bot${config.token}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
-        });
-        if (!response.ok) {
-          const details = await response.text().catch(() => "");
+        const send = async (withReply: boolean) => {
+          const payload: Record<string, unknown> = {
+            chat_id: chatId,
+            text,
+            disable_web_page_preview: true,
+          };
+          if (withReply && replyToMessageId) payload["reply_to_message_id"] = replyToMessageId;
+          const response = await fetch(`${telegramApiBase()}/bot${config.token}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
+          });
+          if (!response.ok) {
+            const details = await response.text().catch(() => "");
+            return { ok: false as const, status: response.status, details };
+          }
+          const delivered = (await response.json().catch(() => null)) as {
+            ok?: boolean;
+            result?: { message_id?: number };
+          } | null;
+          if (delivered?.ok !== true) {
+            return { ok: false as const, status: response.status, details: "" };
+          }
+          return { ok: true as const, messageId: delivered.result?.message_id };
+        };
+
+        let result = await send(Boolean(replyToMessageId));
+        let replyAnchorReset = false;
+        // Telegram rejects reply_to_message_id when the original bot message was deleted
+        // or chat history was cleared. Retry once as a normal message and use it as the new anchor.
+        if (
+          !result.ok &&
+          replyToMessageId &&
+          result.status === 400 &&
+          /repl/i.test(result.details)
+        ) {
+          result = await send(false);
+          replyAnchorReset = result.ok;
+        }
+        if (!result.ok) {
           throw new Error(
-            `Telegram API rejected chat ${chatId} (status ${response.status})${details ? `: ${details.slice(0, 200)}` : ""}`,
+            `Telegram API rejected chat ${chatId} (status ${result.status})${result.details ? `: ${result.details.slice(0, 200)}` : ""}`,
           );
         }
-        const delivered = (await response.json().catch(() => null)) as {
-          ok?: boolean;
-          result?: { message_id?: number };
-        } | null;
-        if (delivered?.ok !== true) {
-          throw new Error(`Telegram API returned ok=false for chat ${chatId}`);
-        }
-        const messageId = delivered.result?.message_id;
         return {
           chatId,
           ok: true,
-          ...(typeof messageId === "number" ? { messageId } : {}),
+          ...(typeof result.messageId === "number" ? { messageId: result.messageId } : {}),
+          ...(replyAnchorReset ? { replyAnchorReset: true } : {}),
         };
       } catch (error) {
         return {

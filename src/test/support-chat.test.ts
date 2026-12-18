@@ -139,6 +139,89 @@ describe("Support chat API", () => {
     expect(calls[3]?.body.reply_to_message_id).toBe(102);
   });
 
+  it("resets a stale Telegram reply anchor and still delivers the message", async () => {
+    let chat111InitialSent = false;
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body)) as {
+        chat_id: string;
+        reply_to_message_id?: number;
+      };
+      if (body.chat_id === "111") {
+        if (body.reply_to_message_id === 101) {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              error_code: 400,
+              description: "Bad Request: message to be replied not found",
+            }),
+            { status: 400, headers: { "content-type": "application/json" } },
+          );
+        }
+        if (body.reply_to_message_id === 301) {
+          return Response.json({ ok: true, result: { message_id: 401 } });
+        }
+        if (!body.reply_to_message_id) {
+          const id = chat111InitialSent ? 301 : 101;
+          chat111InitialSent = true;
+          return Response.json({ ok: true, result: { message_id: id } });
+        }
+        throw new Error(`Unexpected chat 111 payload: ${JSON.stringify(body)}`);
+      }
+      if (body.chat_id === "8606225283") {
+        if (!body.reply_to_message_id)
+          return Response.json({ ok: true, result: { message_id: 102 } });
+        if (body.reply_to_message_id === 102) {
+          return Response.json({ ok: true, result: { message_id: 202 } });
+        }
+        throw new Error(`Unexpected chat 8606225283 payload: ${JSON.stringify(body)}`);
+      }
+      throw new Error(`Unexpected chat: ${body.chat_id}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const cookie = cookiePair(
+      (await handleSupportChatRequest(makeRequest("GET", { ip: "203.0.113.15" }))).headers.get(
+        "set-cookie",
+      ),
+    );
+    const first = await handleSupportChatRequest(
+      makeRequest("POST", { cookie, ip: "203.0.113.15", body: { text: "Первое" } }),
+    );
+    expect(first.status).toBe(200);
+
+    const second = await handleSupportChatRequest(
+      makeRequest("POST", { cookie, ip: "203.0.113.15", body: { text: "Второе" } }),
+    );
+    expect(second.status).toBe(200);
+
+    const third = await handleSupportChatRequest(
+      makeRequest("POST", { cookie, ip: "203.0.113.15", body: { text: "Третье" } }),
+    );
+    expect(third.status).toBe(200);
+    const thirdBody = (await third.json()) as ChatResponse;
+    expect(thirdBody.conversation?.messages.map((message) => message.text)).toEqual([
+      "Первое",
+      "Второе",
+      "Третье",
+    ]);
+
+    const chat111Payloads = sentMessages(fetchMock)
+      .filter((call) => call.body.chat_id === "111")
+      .map((call) => ({ text: call.body.text, reply: call.body.reply_to_message_id }));
+    const chat860Payloads = sentMessages(fetchMock)
+      .filter((call) => call.body.chat_id === "8606225283")
+      .map((call) => ({ text: call.body.text, reply: call.body.reply_to_message_id }));
+
+    expect(chat111Payloads.map((payload) => payload.reply)).toEqual([
+      undefined,
+      101,
+      undefined,
+      301,
+    ]);
+    expect(chat111Payloads.every((payload) => payload.text.includes("Сообщение:"))).toBe(true);
+    expect(chat860Payloads.map((payload) => payload.reply)).toEqual([undefined, 102, 102]);
+  });
+
   it("keeps the conversation bound to the IP when cookies are not sent", async () => {
     const firstGet = await handleSupportChatRequest(makeRequest("GET", { ip: "203.0.113.20" }));
     const conversationId = ((await firstGet.json()) as ChatResponse).conversation?.id;

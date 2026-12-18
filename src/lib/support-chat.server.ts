@@ -362,7 +362,7 @@ export async function handleSupportChatRequest(request: Request): Promise<Respon
       delivered++;
       if (outcome.messageId) {
         store.threads.set(`${outcome.chatId}:${outcome.messageId}`, conversation.id);
-        if (!conversation.telegramMessageIds[outcome.chatId]) {
+        if (!conversation.telegramMessageIds[outcome.chatId] || outcome.replyAnchorReset) {
           conversation.telegramMessageIds[outcome.chatId] = outcome.messageId;
         }
       }
