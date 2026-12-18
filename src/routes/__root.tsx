@@ -76,13 +76,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Team Cut — превью и монтаж видео" },
+      { title: "CutTeam13 — превью и монтаж видео" },
       {
         name: "description",
         content: "Креативная студия превью и монтажа видео для YouTube, TikTok и Reels.",
       },
-      { name: "author", content: "Team Cut" },
-      { property: "og:title", content: "Team Cut — превью и монтаж видео" },
+      { name: "author", content: "CutTeam13" },
+      { property: "og:title", content: "CutTeam13 — превью и монтаж видео" },
       {
         property: "og:description",
         content: "Креативная студия превью и монтажа видео для YouTube, TikTok и Reels.",

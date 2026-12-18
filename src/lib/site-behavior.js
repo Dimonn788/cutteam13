@@ -188,7 +188,7 @@ export function initializeSite(){
     if (metaTheme) metaTheme.setAttribute('content', dark ? '#10151D' : '#F2EEE6');
   }
   function saveTheme(theme) {
-    try { localStorage.setItem('team-cut-theme', theme); } catch (e) {}
+    try { localStorage.setItem('cutteam13-theme', theme); } catch (e) {}
   }
   applyTheme(currentTheme());
   listen(themeBtn, 'click', function(){
@@ -200,7 +200,7 @@ export function initializeSite(){
     var schemeQuery = window.matchMedia('(prefers-color-scheme: light)');
     var onSchemeChange = function(event){
       var stored = null;
-      try { stored = localStorage.getItem('team-cut-theme'); } catch (e) {}
+      try { stored = localStorage.getItem('cutteam13-theme'); } catch (e) {}
       if (stored === 'dark' || stored === 'light') return;
       applyTheme(event.matches ? 'light' : 'dark');
     };
